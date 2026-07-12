@@ -1,0 +1,21 @@
+{
+  "name": "assetflow",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "db:generate": "npm run generate --prefix database",
+    "db:migrate": "npm run migrate --prefix database",
+    "db:seed": "npm run seed --prefix database",
+    "db:studio": "npm run studio --prefix database",
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend && npm install --prefix database && npm run db:generate",
+    "cleanup:legacy": "powershell -ExecutionPolicy Bypass -File scripts/cleanup-legacy.ps1",
+    "setup": "npm run install:all && npm run db:generate && npm run db:migrate && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
